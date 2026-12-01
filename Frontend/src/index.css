@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-bg-main: #000000;
+  --color-bg-secondary: #080808;
+  --color-bg-card: #0b0b0b;
+  --color-bg-elevated: #111111;
+  --color-bg-hover: #171717;
+
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a1a1a1;
+  --color-text-muted: #737373;
+
+  --color-border-subtle: #262626;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #f5f5f5;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      font-size: 19px;
+    }
+  }
+
+  body {
+    background-color: #000000;
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(255, 255, 255, 0.045),
+      transparent 70%
+    );
+    color: #f5f5f5;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  /* Refined keyboard focus states */
+  :focus-visible {
+    outline: 1px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes issuex-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.issuex-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.issuex-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  animation: issuex-shimmer 1.6s infinite ease-in-out;
+}
+
+/* Subtle custom scrollbar for dark developer UI */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
